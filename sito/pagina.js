@@ -1,4 +1,4 @@
-/* Beanpoles — sito vetrina: lingua, caricamento, header, i fili del Miscuglio che diventano le tessere
+/* Orchestra — sito vetrina: lingua, caricamento, header, i fili del Miscuglio che diventano le tessere
    della frase, download dalle GitHub Releases, prezzi. La sfera del Miscuglio è in miscuglio.js. */
 
 // ---------------------------------------------------------------- da compilare quando Polar è pronto
@@ -433,7 +433,7 @@ const Download = (() => {
     $(mac ? "#dl-mac" : "#dl-win").classList.add("consigliata");
     if (!rel) return;
     const asset = (re) => (rel.assets || []).find((a) => re.test(a.name) && !a.name.endsWith(".sha256"));
-    const win = asset(/^Beanpoles-Setup-.*\.exe$/i), arm = asset(/mac-arm64\.dmg$/i), intel = asset(/mac-x86_64\.dmg$/i);
+    const win = asset(/^Orchestra-Setup-.*\.exe$/i) || asset(/-Setup-.*\.exe$/i), arm = asset(/mac-arm64\.dmg$/i), intel = asset(/mac-x86_64\.dmg$/i);
     if (win) $("#dl-win").href = win.browser_download_url;
     if (arm) $("#dl-mac-arm").href = arm.browser_download_url;
     if (intel) $("#dl-mac-intel").href = intel.browser_download_url;

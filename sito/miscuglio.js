@@ -1,4 +1,4 @@
-/* Beanpoles — la sfera del Miscuglio nell'hero (e nel caricamento: è sempre la stessa).
+/* Orchestra — la sfera del Miscuglio nell'hero (e nel caricamento: è sempre la stessa).
    Stesso disegno del pentolone dell'app (massa e bagliore): massa con contorno
    ondulato (forma di beanpole.js), gradiente radiale chiaro in alto a sinistra e scuro in basso, una corrente
    di colore per ogni agente che gira dentro, bollicine che salgono, riflesso, bagliore attorno. Il respiro e
