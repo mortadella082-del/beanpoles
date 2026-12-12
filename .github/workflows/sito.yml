@@ -1,0 +1,38 @@
+# Pubblica la cartella sito/ con GitHub Pages. Nessun token: usa i permessi Pages del workflow.
+name: Sito
+
+on:
+  push:
+    branches: [master]
+    paths: ["sito/**", ".github/workflows/sito.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.riprova.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: sito
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # a volte GitHub non vede subito l'artefatto appena caricato: si aspetta e si riprova una volta
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: riprova
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4

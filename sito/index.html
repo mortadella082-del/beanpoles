@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchestra — i tuoi agenti AI, in un villaggio</title>
+  <meta name="description" content="Orchestra fa lavorare insieme Claude, Ollama, OpenCode e gli altri modelli che hai già, come un villaggio sul tuo PC. Gratis per iniziare, Windows e macOS.">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta property="og:title" content="Orchestra — i tuoi agenti AI, in un villaggio">
+  <meta property="og:description" content="Mescoli i modelli, loro esplorano, lavorano, si controllano e consegnano. Sul tuo PC.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+  <script>
+    // prima del primo disegno: lingua scelta, movimento ridotto, velo di caricamento
+    (function () {
+      var l = localStorage.getItem("bp-lingua") || ((navigator.language || "it").slice(0, 2) === "it" ? "it" : "en");
+      document.documentElement.lang = l;
+      var h = document.documentElement;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("ridotto");
+      else {
+        h.classList.add("carica");   // la pagina resta sotto il velo del caricamento finché pagina.js non lo toglie
+        setTimeout(function () { h.classList.remove("carica"); var v = document.getElementById("loader"); if (v) v.remove(); }, 7000);   // rete sorda: si entra comunque
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Caricamento: copre la pagina; il Miscuglio è quello dell'hero, sta sopra a questo velo -->
+  <div id="loader" class="loader" aria-hidden="true"><p data-t="loader">Caricamento…</p></div>
+
+  <!-- Header: due pillole fluttuanti -->
+  <header class="testata" id="testata">
+    <nav class="pillola pillola-sx" aria-label="Principale">
+      <a class="marchio" href="#hero">Orchestra</a>
+      <ul class="menu">
+        <li><a href="#flusso" data-t="nav.flusso">Come funziona</a></li>
+        <li><a href="#prezzi" data-t="nav.prezzi">Prezzi</a></li>
+        <li><a href="#faq" data-t="nav.faq">Domande</a></li>
+      </ul>
+    </nav>
+    <div class="pillola pillola-dx">
+      <button class="lingua" id="lingua" type="button" aria-label="Lingua / Language"><b data-l="it">IT</b><span>·</span><b data-l="en">EN</b></button>
+      <a class="chip" href="#download" data-t="cta.scarica">Scarica gratis</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="fili" id="fili" aria-hidden="true"><svg class="fili-dietro"></svg><svg class="fili-davanti"></svg></div>
+    <!-- 1. Hero -->
+    <section class="hero" id="hero">
+      <canvas id="miscuglio" class="miscuglio" aria-hidden="true"></canvas>
+      <div class="hero-contenuto">
+        <h1 class="titolone"><span class="maschera"><span class="riga" data-t-html="hero.titolo">Dirigi<br>i tuoi agenti</span></span></h1>
+        <div class="hero-col">
+          <p class="sottotitolo" data-t="hero.sotto">Claude, Ollama, OpenCode e gli altri modelli che hai già lavorano insieme, come un villaggio. Sul tuo PC.</p>
+          <a class="bottone" href="#download"><span data-t="cta.inizia">Scarica gratis</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg></a>
+          <p class="hero-nota" data-t="hero.nota">Windows · macOS · funziona offline</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. I fili del Miscuglio scendono e si condensano nelle tessere della frase -->
+    <section class="flusso" id="flusso" aria-labelledby="flusso-titolo">
+      <h2 class="visivo-nascosto" id="flusso-titolo" data-t="flusso.titolo">Come lavora una squadra</h2>
+      <p class="frase" id="frase" data-t-html="frase">Mescoli <span class="slot"></span> i tuoi modelli, loro esplorano <span class="slot"></span>, lavorano insieme <span class="slot"></span>, si controllano <span class="slot"></span> e ti consegnano il risultato <span class="slot"></span>.</p>
+      <ul class="punti">
+        <li class="rivela"><b data-t="p1.t">Il compito va al modello giusto</b><span data-t="p1.d">Un peso da 0 a 10 sceglie il modello più economico che non sbaglia. Due errori? Sale di un gradino.</span></li>
+        <li class="rivela"><b data-t="p2.t">Trova da solo i tuoi modelli</b><span data-t="p2.d">Abbonamenti, chiavi API e modelli locali (Ollama, LM Studio): li riconosce e li mette nel cassetto.</span></li>
+        <li class="rivela"><b data-t="p3.t">I tuoi dati restano tuoi</b><span data-t="p3.d">Gira sul tuo computer, legge il tuo vault Obsidian, nessun cloud nostro. Le chiavi non escono mai.</span></li>
+        <li class="rivela"><b data-t="p4.t">Nessuna azione a sorpresa</b><span data-t="p4.d">Ogni lancio passa da una conferma che dice cosa succederà. Si fermano solo i processi avviati dall'app.</span></li>
+      </ul>
+    </section>
+
+    <!-- 4. Download -->
+    <section class="download" id="download" aria-labelledby="download-titolo">
+      <header class="sezione-testa">
+        <p class="occhiello" data-t="dl.occhiello">Download</p>
+        <h2 id="download-titolo" data-t="dl.titolo">Scaricalo e prova subito.</h2>
+        <p class="sezione-sotto" data-t="dl.sotto">Gratis per iniziare, senza registrazione. Si aggiorna da solo a ogni nuova versione.</p>
+      </header>
+      <div class="dl-griglia">
+        <a class="dl-carta" id="dl-win" href="https://github.com/mortadella082-del/beanpoles/releases/latest" data-os="win">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          <span class="dl-nome">Windows</span><span class="dl-det" data-t="dl.win">Windows 10 e 11 · installer .exe</span>
+          <span class="dl-azione"><span data-t="dl.scarica">Scarica</span> <span class="dl-versione"></span></span>
+        </a>
+        <div class="dl-carta" id="dl-mac" data-os="mac">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span class="dl-nome">macOS</span><span class="dl-det" data-t="dl.mac">Scegli il tuo Mac · .dmg</span>
+          <div class="dl-azioni">
+            <a class="dl-azione" id="dl-mac-arm" href="https://github.com/mortadella082-del/beanpoles/releases/latest"><span data-t="dl.arm">Apple Silicon (M1–M4)</span> <span class="dl-versione"></span></a>
+            <a class="dl-azione" id="dl-mac-intel" href="https://github.com/mortadella082-del/beanpoles/releases/latest"><span data-t="dl.intel">Mac Intel</span> <span class="dl-versione"></span></a>
+          </div>
+          <span class="dl-suggerimento" data-t="dl.chip">Non sai quale hai? Menu Apple → «Informazioni su questo Mac»: «Chip Apple M…» o «Processore Intel».</span>
+        </div>
+      </div>
+      <details class="dl-aiuto">
+        <summary data-t="dl.avviso.t">Al primo avvio compare un avviso di sicurezza?</summary>
+        <p data-t-html="dl.avviso.d">È normale per le app indipendenti non ancora firmate. <b>Windows:</b> «Ulteriori informazioni» → «Esegui comunque». <b>macOS:</b> clic destro sull'app → «Apri» → «Apri». Ogni file ha la sua impronta SHA-256 nella pagina della versione.</p>
+      </details>
+    </section>
+
+    <!-- 5. Prezzi -->
+    <section class="prezzi" id="prezzi" aria-labelledby="prezzi-titolo">
+      <header class="sezione-testa">
+        <p class="occhiello" data-t="pr.occhiello">Prezzi</p>
+        <h2 id="prezzi-titolo" data-t="pr.titolo">Inizia gratis. Passa a Pro quando il villaggio cresce.</h2>
+      </header>
+      <div class="periodo" role="group" aria-label="Periodo di fatturazione">
+        <button type="button" data-periodo="mese" aria-pressed="false" data-t="pr.mese">Mensile</button>
+        <button type="button" data-periodo="anno" aria-pressed="true"><span data-t="pr.anno">Annuale</span> <em data-t="pr.risparmio">−26%</em></button>
+      </div>
+      <div class="piani">
+        <article class="piano">
+          <h3 data-t="pr.free.n">Gratis</h3>
+          <p class="piano-prezzo"><b>€0</b></p>
+          <p class="piano-sotto" data-t="pr.free.s">Per conoscere il villaggio.</p>
+          <ul>
+            <li data-t-html="pr.free.1">Fino a <b>3 agenti</b> attivi</li>
+            <li data-t-html="pr.free.2"><b>2 compiti</b> al giorno</li>
+            <li data-t="pr.free.3">Villaggio 3D, Data Flow e Miscuglio</li>
+            <li data-t="pr.free.4">Aggiornamenti automatici</li>
+          </ul>
+          <a class="bottone chiaro" href="#download" data-t="pr.free.cta">Scarica gratis</a>
+        </article>
+        <article class="piano pro">
+          <span class="piano-badge" data-t="pr.pro.badge">Completo</span>
+          <h3>Pro</h3>
+          <p class="piano-prezzo"><b id="prezzo-pro">€89</b><span id="prezzo-per" data-t="pr.anno.per">/anno</span></p>
+          <p class="piano-sotto" id="prezzo-sotto" data-t="pr.pro.s.anno">Pari a €7,42 al mese, fatturati una volta l'anno.</p>
+          <ul>
+            <li data-t-html="pr.pro.1"><b>Agenti illimitati</b></li>
+            <li data-t-html="pr.pro.2"><b>Compiti illimitati</b></li>
+            <li data-t="pr.pro.3">Compiti di squadra con tutti i modelli</li>
+            <li data-t="pr.pro.4">Chiave di licenza per i tuoi computer</li>
+          </ul>
+          <a class="bottone" id="compra" aria-disabled="true" data-t="pr.presto">In arrivo</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Domande -->
+    <section class="faq" id="faq" aria-labelledby="faq-titolo">
+      <h2 id="faq-titolo" data-t="faq.titolo">Domande</h2>
+      <details><summary data-t="faq.1.d">Mi servono abbonamenti o chiavi API?</summary><p data-t="faq.1.r">Usi quello che hai già: l'abbonamento a Claude Code, una chiave API, oppure modelli gratuiti sul tuo PC con Ollama o LM Studio. Senza nessun modello, Orchestra prepara i testi da incollare a mano.</p></details>
+      <details><summary data-t="faq.2.d">I miei file finiscono su un vostro server?</summary><p data-t="faq.2.r">No. Orchestra gira sul tuo computer. Internet serve solo ai modelli che scegli tu, a controllare gli aggiornamenti e ad attivare la chiave Pro.</p></details>
+      <details><summary data-t="faq.3.d">Come attivo Pro?</summary><p data-t="faq.3.r">Dopo l'acquisto ricevi una chiave via email. Nell'app premi «Gratis» in alto e incollala: si attiva in pochi secondi e poi funziona anche offline.</p></details>
+      <details><summary data-t="faq.4.d">Posso usarlo su più computer?</summary><p data-t="faq.4.r">Sì, la chiave vale per i tuoi computer fino al limite indicato nell'acquisto. Per spostarla, disattivala dall'app sul vecchio PC.</p></details>
+      <details><summary data-t="faq.5.d">Se disdico cosa succede?</summary><p data-t="faq.5.r">Pro resta attivo fino alla fine del periodo pagato, poi l'app torna al piano gratuito. I tuoi dati e le tue impostazioni restano dove sono.</p></details>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p>© 2026 Orchestra</p>
+    <nav aria-label="Note legali">
+      <a href="https://github.com/mortadella082-del/beanpoles/blob/master/sito/LICENSE.md" data-t="piede.licenza">Licenza d'uso</a>
+      <a href="https://github.com/mortadella082-del/beanpoles/releases" data-t="piede.versioni">Tutte le versioni</a>
+    </nav>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="miscuglio.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>
