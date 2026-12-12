@@ -70,7 +70,7 @@
       <ul class="punti">
         <li class="rivela"><b data-t="p1.t">Il compito va al modello giusto</b><span data-t="p1.d">Un peso da 0 a 10 sceglie il modello più economico che non sbaglia. Due errori? Sale di un gradino.</span></li>
         <li class="rivela"><b data-t="p2.t">Trova da solo i tuoi modelli</b><span data-t="p2.d">Abbonamenti, chiavi API e modelli locali (Ollama, LM Studio): li riconosce e li mette nel cassetto.</span></li>
-        <li class="rivela"><b data-t="p3.t">I tuoi dati restano tuoi</b><span data-t="p3.d">Gira sul tuo computer, legge il tuo vault Obsidian, nessun cloud nostro. Le chiavi non escono mai.</span></li>
+        <li class="rivela"><b data-t="p3.t">I tuoi dati restano tuoi</b><span data-t="p3.d">Gira sul tuo computer, lavora nella cartella che scegli tu, nessun cloud nostro. Le chiavi non escono mai.</span></li>
         <li class="rivela"><b data-t="p4.t">Nessuna azione a sorpresa</b><span data-t="p4.d">Ogni lancio passa da una conferma che dice cosa succederà. Si fermano solo i processi avviati dall'app.</span></li>
       </ul>
     </section>
@@ -98,6 +98,20 @@
           <span class="dl-suggerimento" data-t="dl.chip">Non sai quale hai? Menu Apple → «Informazioni su questo Mac»: «Chip Apple M…» o «Processore Intel».</span>
         </div>
       </div>
+      <!-- Obsidian: facoltativo ma consigliato; versione e file arrivano dalle sue release ufficiali (pagina.js) -->
+      <aside class="obs rivela" id="obsidian" aria-labelledby="obs-titolo">
+        <div class="obs-testo">
+          <p class="obs-etichetta" data-t="obs.etichetta">Facoltativo, ma consigliato</p>
+          <h3 id="obs-titolo" data-t="obs.titolo">Collega Obsidian e gli agenti ricordano.</h3>
+          <p data-t="obs.sotto">Orchestra funziona anche da sola, in qualsiasi cartella. Con un vault di Obsidian, un'app gratuita per le note, il lavoro di ieri serve a quello di domani.</p>
+          <a class="dl-azione" id="obs-scarica" href="https://obsidian.md/download" target="_blank" rel="noopener"><span data-t="obs.scarica">Scarica Obsidian</span> <span class="dl-versione" id="obs-versione"></span></a>
+        </div>
+        <ul class="obs-motivi">
+          <li><b data-t="obs.1.t">Secondo cervello</b><span data-t="obs.1.d">Gli agenti raccolgono ciò che imparano in note collegate. Tu le sfogli e le correggi.</span></li>
+          <li><b data-t="obs.2.t">Memoria per progetto</b><span data-t="obs.2.d">Ogni cartella tiene le sue decisioni e i punti aperti. Il compito dopo riparte da lì, non da zero.</span></li>
+          <li><b data-t="obs.3.t">In squadra, un quaderno solo</b><span data-t="obs.3.d">Tutti leggono la stessa memoria, il capo la aggiorna alla fine. Resta tutto sul tuo PC.</span></li>
+        </ul>
+      </aside>
       <details class="dl-aiuto">
         <summary data-t="dl.avviso.t">Al primo avvio compare un avviso di sicurezza?</summary>
         <p data-t-html="dl.avviso.d">È normale per le app indipendenti non ancora firmate. <b>Windows:</b> «Ulteriori informazioni» → «Esegui comunque». <b>macOS:</b> clic destro sull'app → «Apri» → «Apri». Ogni file ha la sua impronta SHA-256 nella pagina della versione.</p>
@@ -148,6 +162,7 @@
       <h2 id="faq-titolo" data-t="faq.titolo">Domande</h2>
       <details><summary data-t="faq.1.d">Mi servono abbonamenti o chiavi API?</summary><p data-t="faq.1.r">Usi quello che hai già: l'abbonamento a Claude Code, una chiave API, oppure modelli gratuiti sul tuo PC con Ollama o LM Studio. Senza nessun modello, Orchestra prepara i testi da incollare a mano.</p></details>
       <details><summary data-t="faq.2.d">I miei file finiscono su un vostro server?</summary><p data-t="faq.2.r">No. Orchestra gira sul tuo computer. Internet serve solo ai modelli che scegli tu, a controllare gli aggiornamenti e ad attivare la chiave Pro.</p></details>
+      <details><summary data-t="faq.6.d">Devo avere Obsidian?</summary><p data-t="faq.6.r">No. Orchestra lavora in qualsiasi cartella e le note sono normali file di testo. Te lo consigliamo perché un vault dà agli agenti una memoria per ogni progetto, e con Obsidian la sfogli comodamente. È un'app gratuita e indipendente da noi: puoi collegarla anche più avanti.</p></details>
       <details><summary data-t="faq.3.d">Come attivo Pro?</summary><p data-t="faq.3.r">Dopo l'acquisto ricevi una chiave via email. Nell'app premi «Gratis» in alto e incollala: si attiva in pochi secondi e poi funziona anche offline.</p></details>
       <details><summary data-t="faq.4.d">Posso usarlo su più computer?</summary><p data-t="faq.4.r">Sì, la chiave vale per i tuoi computer fino al limite indicato nell'acquisto. Per spostarla, disattivala dall'app sul vecchio PC.</p></details>
       <details><summary data-t="faq.5.d">Se disdico cosa succede?</summary><p data-t="faq.5.r">Pro resta attivo fino alla fine del periodo pagato, poi l'app torna al piano gratuito. I tuoi dati e le tue impostazioni restano dove sono.</p></details>

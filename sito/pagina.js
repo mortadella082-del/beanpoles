@@ -25,7 +25,7 @@ const EN = {
   "frase": "Mix <span class=\"slot\"></span> your models, they explore <span class=\"slot\"></span>, build together <span class=\"slot\"></span>, check each other <span class=\"slot\"></span> and hand you the result <span class=\"slot\"></span>.",
   "p1.t": "The task goes to the right model", "p1.d": "A 0–10 weight picks the cheapest model that won't get it wrong. Two failures? It moves one step up.",
   "p2.t": "Finds your models by itself", "p2.d": "Subscriptions, API keys and local models (Ollama, LM Studio): it detects them and puts them in the drawer.",
-  "p3.t": "Your data stays yours", "p3.d": "Runs on your computer, reads your Obsidian vault, no cloud of ours. Keys never leave.",
+  "p3.t": "Your data stays yours", "p3.d": "It runs on your computer, in the folder you choose, with no cloud of ours. Keys never leave.",
   "p4.t": "No surprise actions", "p4.d": "Every launch goes through a confirmation that says what will happen. It only stops processes it started.",
   "dl.occhiello": "Download", "dl.titolo": "Download it and try it now.",
   "dl.sotto": "Free to start, no sign-up. It updates itself with every new version.",
@@ -47,6 +47,14 @@ const EN = {
   "faq.1.r": "You use what you already have: a Claude Code subscription, an API key, or free models on your PC with Ollama or LM Studio. With no model at all, Orchestra prepares the prompts for you to paste by hand.",
   "faq.2.d": "Do my files end up on your server?",
   "faq.2.r": "No. Orchestra runs on your computer. Internet is only needed by the models you choose, to check for updates and to activate the Pro key.",
+  "obs.etichetta": "Optional, but recommended", "obs.titolo": "Connect Obsidian and your agents remember.",
+  "obs.sotto": "Orchestra works on its own too, in any folder. With a vault from Obsidian, a free notes app, yesterday's work helps tomorrow's.",
+  "obs.scarica": "Download Obsidian",
+  "obs.1.t": "Second brain", "obs.1.d": "Agents collect what they learn in linked notes. You browse and correct them.",
+  "obs.2.t": "Memory per project", "obs.2.d": "Each folder keeps its own decisions and open points. The next task starts from there, not from zero.",
+  "obs.3.t": "One notebook for the team", "obs.3.d": "Everyone reads the same memory, the lead updates it at the end. It all stays on your PC.",
+  "faq.6.d": "Do I need Obsidian?",
+  "faq.6.r": "No. Orchestra works in any folder and notes are plain text files. We recommend it because a vault gives your agents a memory for each project, and Obsidian makes it easy to browse. It's a free app, independent from us: you can connect it later too.",
   "faq.3.d": "How do I activate Pro?",
   "faq.3.r": "After purchase you get a key by email. In the app press “Free” at the top and paste it: it activates in seconds and then works offline too.",
   "faq.4.d": "Can I use it on more than one computer?",
@@ -437,7 +445,7 @@ const Download = (() => {
     if (win) $("#dl-win").href = win.browser_download_url;
     if (arm) $("#dl-mac-arm").href = arm.browser_download_url;
     if (intel) $("#dl-mac-intel").href = intel.browser_download_url;
-    $$(".dl-versione").forEach((e) => { e.textContent = rel.tag_name || ""; });
+    $$(".dl-griglia .dl-versione").forEach((e) => { e.textContent = rel.tag_name || ""; });
   }
   async function carica() {
     disegna();
@@ -446,7 +454,20 @@ const Download = (() => {
       if (r.ok) { rel = await r.json(); disegna(); }
     } catch { /* niente rete o nessuna release: i pulsanti portano alla pagina delle versioni */ }
   }
-  return { carica, disegna };
+  // Obsidian (facoltativo): l'ultima versione per questo computer, dalle sue release ufficiali.
+  // Telefono, Linux, niente rete: resta il link alla pagina di download di Obsidian.
+  async function obsidian() {
+    const tipo = /^Win/.test(navigator.platform) ? /^Obsidian-[\d.]+\.exe$/ : /^Mac/.test(navigator.platform) ? /^Obsidian-[\d.]+\.dmg$/ : null;
+    if (!tipo) return;
+    try {
+      const r = await fetch("https://api.github.com/repos/obsidianmd/obsidian-releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+      const ultima = r.ok ? await r.json() : {}, file = (ultima.assets || []).find((a) => tipo.test(a.name));
+      if (!file) return;
+      $("#obs-scarica").href = file.browser_download_url;
+      $("#obs-versione").textContent = ultima.tag_name;
+    } catch { /* resta la pagina ufficiale */ }
+  }
+  return { carica, disegna, obsidian };
 })();
 
 /* ---------------------------------------------------------------- prezzi */
@@ -525,6 +546,7 @@ Tessere.crea();
 Fili.avvia();
 Prezzi.disegna();
 Download.carica();
+Download.obsidian();
 if (document.documentElement.lang === "en") applicaLingua("en");
 rivelazioni();
 loader();
